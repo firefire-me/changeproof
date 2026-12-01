@@ -1,0 +1,80 @@
+{
+  "tools": [
+    {
+      "tool_name": "get_refund_quote",
+      "title": "退款报价",
+      "consumer_adapter": "legacy-yuan",
+      "default_baseline": "yuan-v1",
+      "default_candidate": "fen-v2",
+      "versions": [
+        {
+          "version": "yuan-v1",
+          "config": {"amount_unit": "yuan"},
+          "response_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {"amount": {"type": "integer", "minimum": 0}},
+            "required": ["amount"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "version": "fen-v2",
+          "config": {"amount_unit": "fen"},
+          "response_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {"amount": {"type": "integer", "minimum": 0}},
+            "required": ["amount"],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "probe": {
+        "kind": "switch_adapter",
+        "adapter": "declared-unit",
+        "when_assertion_code": "EXPECTED_AMOUNT_FEN"
+      }
+    },
+    {
+      "tool_name": "get_coupon",
+      "title": "优惠券状态",
+      "consumer_adapter": "passthrough",
+      "default_baseline": "coupon-v1",
+      "default_candidate": "coupon-v2",
+      "versions": [
+        {
+          "version": "coupon-v1",
+          "config": {},
+          "response_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "coupon_id": {"type": "string"},
+              "status": {"type": "string"},
+              "discount_fen": {"type": "integer", "minimum": 0}
+            },
+            "required": ["coupon_id", "status", "discount_fen"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "version": "coupon-v2",
+          "config": {},
+          "response_schema": {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+              "coupon_id": {"type": "string"},
+              "status": {"type": "string"},
+              "discount_fen": {"type": "integer", "minimum": 0}
+            },
+            "required": ["coupon_id", "status", "discount_fen"],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "probe": null
+    }
+  ]
+}

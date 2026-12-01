@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+node_modules
+dist/
+.env
+
+# macOS / 编辑器与工具内部文件
+.DS_Store
+.trae/
+.uicraft.md

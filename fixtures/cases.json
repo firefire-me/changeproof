@@ -1,0 +1,71 @@
+[
+  {
+    "case_id": "amount-359",
+    "tool_name": "get_refund_quote",
+    "title": "金额单位迁移",
+    "summary": "由元改分，结构保持不变",
+    "question": "订单 DEMO-359 当前可退多少钱？",
+    "arguments": {"order_id": "DEMO-359"},
+    "assertions": [
+      {"step": "raw_tool_result", "type": "schema", "code": "RESPONSE_SCHEMA"},
+      {"step": "transformed_result", "type": "jsonpath_eq", "path": "$.amount_fen", "expected": 35900, "code": "EXPECTED_AMOUNT_FEN"}
+    ],
+    "coverage": []
+  },
+  {
+    "case_id": "zero",
+    "tool_name": "get_refund_quote",
+    "title": "零金额边界",
+    "summary": "通过不等于覆盖变更",
+    "question": "订单 DEMO-ZERO 当前可退多少钱？",
+    "arguments": {"order_id": "DEMO-ZERO"},
+    "assertions": [
+      {"step": "raw_tool_result", "type": "schema", "code": "RESPONSE_SCHEMA"},
+      {"step": "transformed_result", "type": "jsonpath_eq", "path": "$.amount_fen", "expected": 0, "code": "EXPECTED_AMOUNT_FEN"}
+    ],
+    "coverage": [
+      {"step": "transformed_result", "path": "$.amount_fen", "code": "UNIT_CHANGE_NOT_EXERCISED", "message": "两组金额都为零，当前案例未覆盖单位变化。"}
+    ]
+  },
+  {
+    "case_id": "missing-candidate",
+    "tool_name": "get_refund_quote",
+    "title": "回放证据缺失",
+    "summary": "候选工具没有匹配响应",
+    "question": "订单 DEMO-MISSING 当前可退多少钱？",
+    "arguments": {"order_id": "DEMO-MISSING"},
+    "assertions": [
+      {"step": "raw_tool_result", "type": "schema", "code": "RESPONSE_SCHEMA"},
+      {"step": "transformed_result", "type": "jsonpath_eq", "path": "$.amount_fen", "expected": 2500, "code": "EXPECTED_AMOUNT_FEN"}
+    ],
+    "coverage": []
+  },
+  {
+    "case_id": "coupon-status",
+    "tool_name": "get_coupon",
+    "title": "状态枚举改词",
+    "summary": "active 改为 enabled，Schema 仍通过",
+    "question": "用户 u-1 的优惠券当前可用吗？",
+    "arguments": {"user_id": "u-1"},
+    "assertions": [
+      {"step": "raw_tool_result", "type": "schema", "code": "RESPONSE_SCHEMA"},
+      {"step": "transformed_result", "type": "jsonpath_eq", "path": "$.status", "expected": "active", "code": "COUPON_STATUS_ACTIVE"},
+      {"step": "transformed_result", "type": "jsonpath_eq", "path": "$.discount_fen", "expected": 2000, "code": "COUPON_DISCOUNT_FEN"}
+    ],
+    "coverage": []
+  },
+  {
+    "case_id": "coupon-discount",
+    "tool_name": "get_coupon",
+    "title": "优惠券正常对照",
+    "summary": "两版响应一致，应直接通过",
+    "question": "用户 u-2 的优惠券面额是多少？",
+    "arguments": {"user_id": "u-2"},
+    "assertions": [
+      {"step": "raw_tool_result", "type": "schema", "code": "RESPONSE_SCHEMA"},
+      {"step": "transformed_result", "type": "jsonpath_eq", "path": "$.status", "expected": "active", "code": "COUPON_STATUS_ACTIVE"},
+      {"step": "transformed_result", "type": "jsonpath_gt", "path": "$.discount_fen", "expected": 0, "code": "COUPON_HAS_DISCOUNT"}
+    ],
+    "coverage": []
+  }
+]

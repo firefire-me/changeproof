@@ -1,0 +1,74 @@
+[
+  {
+    "case_id": "amount-359",
+    "tool_version": "yuan-v1",
+    "tool_name": "get_refund_quote",
+    "arguments": {"order_id": "DEMO-359"},
+    "occurrence": 1,
+    "response": {"amount": 359}
+  },
+  {
+    "case_id": "amount-359",
+    "tool_version": "fen-v2",
+    "tool_name": "get_refund_quote",
+    "arguments": {"order_id": "DEMO-359"},
+    "occurrence": 1,
+    "response": {"amount": 35900}
+  },
+  {
+    "case_id": "zero",
+    "tool_version": "yuan-v1",
+    "tool_name": "get_refund_quote",
+    "arguments": {"order_id": "DEMO-ZERO"},
+    "occurrence": 1,
+    "response": {"amount": 0}
+  },
+  {
+    "case_id": "zero",
+    "tool_version": "fen-v2",
+    "tool_name": "get_refund_quote",
+    "arguments": {"order_id": "DEMO-ZERO"},
+    "occurrence": 1,
+    "response": {"amount": 0}
+  },
+  {
+    "case_id": "missing-candidate",
+    "tool_version": "yuan-v1",
+    "tool_name": "get_refund_quote",
+    "arguments": {"order_id": "DEMO-MISSING"},
+    "occurrence": 1,
+    "response": {"amount": 25}
+  },
+  {
+    "case_id": "coupon-status",
+    "tool_version": "coupon-v1",
+    "tool_name": "get_coupon",
+    "arguments": {"user_id": "u-1"},
+    "occurrence": 1,
+    "response": {"coupon_id": "c-1", "status": "active", "discount_fen": 2000}
+  },
+  {
+    "case_id": "coupon-status",
+    "tool_version": "coupon-v2",
+    "tool_name": "get_coupon",
+    "arguments": {"user_id": "u-1"},
+    "occurrence": 1,
+    "response": {"coupon_id": "c-1", "status": "enabled", "discount_fen": 2000}
+  },
+  {
+    "case_id": "coupon-discount",
+    "tool_version": "coupon-v1",
+    "tool_name": "get_coupon",
+    "arguments": {"user_id": "u-2"},
+    "occurrence": 1,
+    "response": {"coupon_id": "c-2", "status": "active", "discount_fen": 500}
+  },
+  {
+    "case_id": "coupon-discount",
+    "tool_version": "coupon-v2",
+    "tool_name": "get_coupon",
+    "arguments": {"user_id": "u-2"},
+    "occurrence": 1,
+    "response": {"coupon_id": "c-2", "status": "active", "discount_fen": 500}
+  }
+]
